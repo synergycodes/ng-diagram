@@ -2,7 +2,7 @@
 
 ## Overview
 
-On every ng-diagram release, the docs (Starlight) SEO files are generated and handed to the dedicated `synergycodes/seo-ngdiagram` repo, which merges them with the manually maintained main-site (Webflow) sources and produces a deployment artifact.
+On every ng-diagram release, the docs (Starlight) SEO files are generated and handed to the dedicated `sc-marketing/seo-ngdiagram` repo, which merges them with the manually maintained main-site (Webflow) sources and produces a deployment artifact.
 
 The pipeline is split across two repos so each owns one responsibility:
 

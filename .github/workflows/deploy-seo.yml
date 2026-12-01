@@ -2,7 +2,7 @@ name: Generate docs SEO files
 
 # On every docs release, build the docs and push their generated SEO files
 # (sitemap-0.xml, llms.txt, llms-full.txt) into the docs/ folder of
-# synergycodes/seo-ngdiagram. The merge with the manually maintained main-site
+# sc-marketing/seo-ngdiagram. The merge with the manually maintained main-site
 # source and artifact build happen in that repo's own workflow (merge-seo.yml).
 
 on:
@@ -40,7 +40,7 @@ jobs:
           ssh-private-key: ${{ secrets.SEO_DEPLOY_KEY }}
 
       - name: Clone seo-ngdiagram
-        run: git clone git@github.com:synergycodes/seo-ngdiagram.git tmp/seo-repo
+        run: git clone git@github.com:sc-marketing/seo-ngdiagram.git tmp/seo-repo
 
       - name: Copy docs SEO files
         run: |
