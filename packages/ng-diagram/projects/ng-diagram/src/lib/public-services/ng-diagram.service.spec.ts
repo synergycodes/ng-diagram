@@ -306,6 +306,27 @@ describe('NgDiagramService', () => {
       expect(service.actionState()).not.toBe(engineB.actionStateManager.getState());
     });
 
+    it('should expose the new engine action state to a diagramInit handler before effects run', () => {
+      const engineA = createEngine();
+      const engineB = createEngine();
+
+      attach(engineA);
+      copy(engineA, 'a1');
+      expect(copiedNodeIds()).toEqual(['a1']);
+
+      isInitialized.set(false);
+      TestBed.flushEffects();
+      provide.mockReturnValue(engineB);
+      copy(engineB, 'b1');
+
+      // NgDiagramComponent emits diagramInit synchronously right after this set,
+      // so a handler reads actionState() before any effect has run.
+      isInitialized.set(true);
+
+      expect(copiedNodeIds()).toEqual(['b1']);
+      expect(service.actionState()).toEqual({ copyPaste: { copiedNodes: [node('b1')], copiedEdges: [] } });
+    });
+
     it('should follow actionStateChanged events of the new engine and ignore the previous engine after a model switch', () => {
       const engineA = createEngine();
       const engineB = createEngine();
@@ -315,10 +336,13 @@ describe('NgDiagramService', () => {
 
       copy(engineB, 'b2');
       expect(copiedNodeIds()).toEqual(['b2']);
+      const stateAfterB = service.actionState();
 
       // Engine A's listeners are left in place, so only the effect cleanup keeps this event out.
       copy(engineA, 'a2');
       expect(copiedNodeIds()).toEqual(['b2']);
+      // An event that still reached the service would notify consumers with a new object.
+      expect(service.actionState()).toBe(stateAfterB);
     });
 
     it('should not read the engine action state while the diagram is not initialized', () => {
