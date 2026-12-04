@@ -327,6 +327,28 @@ describe('NgDiagramService', () => {
       expect(service.actionState()).toEqual({ copyPaste: { copiedNodes: [node('b1')], copiedEdges: [] } });
     });
 
+    it('should pick up action state the new engine sets between the diagramInit read and the subscription', () => {
+      const engineA = createEngine();
+      const engineB = createEngine();
+
+      attach(engineA);
+      copy(engineA, 'a1');
+
+      isInitialized.set(false);
+      TestBed.flushEffects();
+      provide.mockReturnValue(engineB);
+      isInitialized.set(true);
+
+      // A diagramInit handler reads the state before the service has subscribed to engine B.
+      expect(service.actionState()).toEqual({});
+
+      // No listener is attached to engine B yet, so this change emits to no one.
+      copy(engineB, 'b1');
+      TestBed.flushEffects();
+
+      expect(copiedNodeIds()).toEqual(['b1']);
+    });
+
     it('should follow actionStateChanged events of the new engine and ignore the previous engine after a model switch', () => {
       const engineA = createEngine();
       const engineB = createEngine();
