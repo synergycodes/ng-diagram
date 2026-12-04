@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Middleware, ModelAdapter } from '../../../core/src';
+import { FlowCore, Middleware, ModelAdapter } from '../../../core/src';
 
 import { NgDiagramService } from '../../public-services/ng-diagram.service';
 import {
@@ -347,6 +347,30 @@ describe('AngularAdapterDiagramComponent', () => {
 
       diagramInitCallback?.({ nodes: [], edges: [], viewport: { x: 0, y: 0, scale: 1 } });
       vi.mocked(flowCoreProvider.isInitialized).mockReturnValue(false);
+
+      vi.runAllTimers();
+
+      expect(renderer.isInitialized()).toBe(false);
+      expect(diagramInitSpy).not.toHaveBeenCalled();
+
+      vi.useRealTimers();
+    });
+
+    it('should not set isInitialized when the model switches to a new engine before the diagramInit timer runs', () => {
+      vi.useFakeTimers();
+
+      const flowCoreProvider = TestBed.inject(FlowCoreProviderService);
+      const eventManager = flowCoreProvider.provide().eventManager;
+      const renderer = TestBed.inject(RendererService);
+      const diagramInitSpy = vi.fn();
+      component.diagramInit.subscribe(diagramInitSpy);
+
+      const diagramInitCallback = (eventManager.on as ReturnType<typeof vi.fn>).mock.calls.find(
+        (call) => call[0] === 'diagramInit'
+      )?.[1];
+
+      diagramInitCallback?.({ nodes: [], edges: [], viewport: { x: 0, y: 0, scale: 1 } });
+      vi.mocked(flowCoreProvider.provide).mockReturnValue({} as FlowCore);
 
       vi.runAllTimers();
 
