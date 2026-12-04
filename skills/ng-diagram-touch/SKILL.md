@@ -175,7 +175,7 @@ ng-diagram {
 import type { NgDiagramConfig } from 'ng-diagram';
 
 export const config: NgDiagramConfig = {
-  linking: { portSnapDistance: 24 }, // default 10, in diagram units from the port's box
+  linking: { portSnapDistance: 24 }, // default 10, in flow units from the port's box
 };
 ```
 
