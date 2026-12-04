@@ -45,9 +45,9 @@ export interface ResizeConfig {
 export interface LinkingConfig {
   /**
    * The temporary edge can snap to a port only when the pointer is at most
-   * this distance away from the port. The distance is in flow coordinates
-   * (diagram units), not in screen pixels. On the screen, the snap distance
-   * changes with the zoom level: at zoom 2 it is twice this value.
+   * this distance away from the port. The distance is in flow units, not in
+   * screen pixels. On the screen, the snap distance changes with the zoom
+   * level: at zoom 2 it is twice this value.
    * @default 10
    */
   portSnapDistance: number;
