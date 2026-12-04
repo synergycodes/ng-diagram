@@ -427,6 +427,7 @@ export class NgDiagramComponent implements OnInit, OnDestroy {
 
   /** @ignore */
   ngOnDestroy(): void {
+    this.renderer.isInitialized.set(false);
     this.flowCoreProvider.destroy();
     this.cleanupViewportSizeTracking();
   }

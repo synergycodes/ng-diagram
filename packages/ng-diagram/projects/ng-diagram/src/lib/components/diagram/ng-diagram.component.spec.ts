@@ -180,6 +180,16 @@ describe('AngularAdapterDiagramComponent', () => {
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
+  it('should reset isInitialized when destroyed so services stop reading the destroyed engine', () => {
+    const renderer = TestBed.inject(RendererService);
+    renderer.isInitialized.set(true);
+
+    fixture.destroy();
+
+    expect(renderer.isInitialized()).toBe(false);
+    expect(TestBed.inject(FlowCoreProviderService).destroy).toHaveBeenCalled();
+  });
+
   describe('tabbable', () => {
     it('renders the host with tabindex="0" by default', () => {
       expect((fixture.nativeElement as HTMLElement).getAttribute('tabindex')).toBe('0');
