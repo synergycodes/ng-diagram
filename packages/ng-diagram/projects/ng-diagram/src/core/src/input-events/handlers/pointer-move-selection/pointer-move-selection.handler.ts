@@ -263,13 +263,7 @@ export class PointerMoveSelectionEventHandler extends EventHandler<PointerMoveSe
    */
   private movedSelection(movable: Node[]): Node[] {
     const movableIds = new Set(movable.map(({ id }) => id));
-    const stayingIds = new Set(
-      this.flow.modelLookup
-        .getSelectedNodesWithChildren({ directOnly: false })
-        .filter(({ id }) => !movableIds.has(id))
-        .map(({ id }) => id)
-    );
-    return this.flow.modelLookup.getSelectedNodes().filter((node) => !node.computedHidden && !stayingIds.has(node.id));
+    return this.flow.modelLookup.getSelectedNodes().filter((node) => !node.computedHidden && movableIds.has(node.id));
   }
 
   private async handleDrop(point: Point) {
