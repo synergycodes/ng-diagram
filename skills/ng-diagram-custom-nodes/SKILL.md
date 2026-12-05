@@ -214,7 +214,7 @@ export class CardNodeComponent implements NgDiagramNodeTemplate<{ label: string 
 | Mouse wheel over a list in a node pans the diagram | Put `data-no-pan="true"` on the scroll container. |
 | Clicking a button in a node selects or drags the node | `(pointerdown)="$event.stopPropagation()"` on the button. |
 | Arrow keys in a focused widget move the node; Delete removes it | Only `input`/`textarea`/`select`/`contenteditable` are skipped. Stop those keys' propagation in the widget. |
-| Node with `draggable: true` cannot be dragged | `nodeDraggingEnabled: false` overrides it. |
+| Node with `draggable: true` cannot be dragged | `nodeDraggingEnabled: false` overrides it. Or the node is selected together with a selected `draggable: false` group that contains it: the group keeps it in place and a press pans the canvas. Select only the node, or unlock the group. |
 | Editing one field clears the other `data` fields | `updateNodeData` replaces `data`. Spread `...node().data`. |
 | `--ngd-node-background-color` has no effect | The default node reads `--ngd-node-bg-primary-default`. |
 | Edges cannot connect to the node | The template has no `<ng-diagram-port>` (see `ng-diagram-ports`). |

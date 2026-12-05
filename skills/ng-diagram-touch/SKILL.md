@@ -23,7 +23,7 @@ How ng-diagram behaves on touch screens, what you must build yourself (buttons f
 | --- | --- |
 | Tap a node or an edge | Selects it. Tapping a node that is already selected keeps the whole selection, so one finger can then drag a multi-selection. |
 | Tap or swipe on empty canvas | Clears the selection. No pan. |
-| One-finger drag on a node | Moves the node (or the selection). Respects `nodeDraggingEnabled` and the node's `draggable`. |
+| One-finger drag on a node | Moves the node (or the selection). Respects `nodeDraggingEnabled` and the node's `draggable`. A selected node inside a selected `draggable: false` group stays in place with the group, so the finger does not drag it. |
 | Long press (hold 400 ms, moving 10 px or less), then drag | Box selection. Uses the `boxSelection` config (`partialInclusion`, `realtime`). The `Shift` binding is desktop only. |
 | Two fingers moving together | Pans. Needs `viewportPanningEnabled` (default `true`); does not start when the touch begins on a `data-no-pan="true"` element. |
 | Two-finger pinch | Zooms around the point between the fingers, once the finger distance has changed by more than 40 px. Clamped to `zoom.min`/`zoom.max`. |
@@ -220,4 +220,5 @@ These values also make the shapes big. For a big target with a small look, use c
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
+- When the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's earlier behavior applies.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.
