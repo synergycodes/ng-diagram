@@ -29,9 +29,8 @@ Overriding this function and keeping such properties is unsupported
 territory; prefer wrapping the default and re-adding only the properties
 you know you need.
 
-The default also drops `selected`, so edges load unselected. Keeping the
-selection of edges is supported: wrap the default and re-add
-`selected: edge.selected`.
+The default also drops `selected`, so edges load unselected. To keep the
+selection of edges, wrap the default and re-add `selected: edge.selected`.
 
 ***
 
@@ -44,9 +43,12 @@ during initialization (and, for the default model created by
 [initializeModel](/docs/api/utilities/initializemodel/), during `toJSON()` serialization).
 
 ⚠️ **Use at your own risk.** The default ([stripNodeRuntimeProperties](/docs/api/utilities/stripnoderuntimeproperties/))
-exists because stale runtime values (`selected`, `measuredPorts`,
+exists because stale runtime values (`measuredPorts`,
 `measuredBounds`, `computedZIndex`, `computedHidden`, `_internalId`) loaded from persistence
 can and probably will break the diagram — e.g. skipped DOM measurements,
 wrong z-ordering, or duplicated internal ids. Overriding this function and
 keeping such properties is unsupported territory; prefer wrapping the
 default and re-adding only the properties you know you need.
+
+The default also drops `selected`, so nodes load unselected. To keep the
+selection of nodes, wrap the default and re-add `selected: node.selected`.

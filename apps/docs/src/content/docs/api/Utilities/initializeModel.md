@@ -75,3 +75,4 @@ model = initializeModel({ nodes: [...], edges: [...] }, undefined, {
 | v0.8.0  | Introduced |
 | v1.2.0  | Can now be safely used inside reactive contexts (`computed`, `effect`, `linkedSignal`) |
 | v1.3.0  | Added `options` parameter for customizing runtime-property stripping |
+| v1.4.1  | Also strips `selected` from edges, on initialization and in `toJSON()` |

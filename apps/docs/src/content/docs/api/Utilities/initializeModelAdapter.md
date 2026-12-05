@@ -69,3 +69,4 @@ model = initializeModelAdapter(new NgRxModelAdapter(this.store), undefined, this
 |---------|---------|
 | v1.1.0  | Introduced |
 | v1.3.0  | Added `options` parameter for customizing runtime-property stripping |
+| v1.4.1  | Also strips `selected` from edges on initialization and writes them back to the adapter without it |

@@ -23,12 +23,15 @@ export interface InitializeModelOptions {
    * {@link initializeModel}, during `toJSON()` serialization).
    *
    * ⚠️ **Use at your own risk.** The default ({@link stripNodeRuntimeProperties})
-   * exists because stale runtime values (`selected`, `measuredPorts`,
+   * exists because stale runtime values (`measuredPorts`,
    * `measuredBounds`, `computedZIndex`, `computedHidden`, `_internalId`) loaded from persistence
    * can and probably will break the diagram — e.g. skipped DOM measurements,
    * wrong z-ordering, or duplicated internal ids. Overriding this function and
    * keeping such properties is unsupported territory; prefer wrapping the
    * default and re-adding only the properties you know you need.
+   *
+   * The default also drops `selected`, so nodes load unselected. To keep the
+   * selection of nodes, wrap the default and re-add `selected: node.selected`.
    */
   stripNodeRuntimeProperties?: StripNodeRuntimePropertiesFn;
   /**
@@ -47,9 +50,8 @@ export interface InitializeModelOptions {
    * territory; prefer wrapping the default and re-adding only the properties
    * you know you need.
    *
-   * The default also drops `selected`, so edges load unselected. Keeping the
-   * selection of edges is supported: wrap the default and re-add
-   * `selected: edge.selected`.
+   * The default also drops `selected`, so edges load unselected. To keep the
+   * selection of edges, wrap the default and re-add `selected: edge.selected`.
    */
   stripEdgeRuntimeProperties?: StripEdgeRuntimePropertiesFn;
 }
@@ -96,6 +98,7 @@ export interface InitializeModelOptions {
  * | v0.8.0  | Introduced |
  * | v1.2.0  | Can now be safely used inside reactive contexts (`computed`, `effect`, `linkedSignal`) |
  * | v1.3.0  | Added `options` parameter for customizing runtime-property stripping |
+ * | v1.4.1  | Also strips `selected` from edges, on initialization and in `toJSON()` |
  *
  * @param model Initial model data (nodes, edges, metadata).
  * @param injector Optional Angular `Injector` if not running inside an injection context.
@@ -155,6 +158,7 @@ export function initializeModel(
  * |---------|---------|
  * | v1.1.0  | Introduced |
  * | v1.3.0  | Added `options` parameter for customizing runtime-property stripping |
+ * | v1.4.1  | Also strips `selected` from edges on initialization and writes them back to the adapter without it |
  *
  * @param adapter An existing ModelAdapter to initialize.
  * @param model Optional initial model data to seed the adapter with.

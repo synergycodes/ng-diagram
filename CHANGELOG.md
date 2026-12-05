@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Edges lose `selected` on load and save, like nodes** — `initializeModel()`, `initializeModelAdapter()` and `toJSON()` of the default model now remove `selected` from edges, so a saved edge selection no longer comes back; `initializeModelAdapter()` also writes the edges without it back to your store. This affects apps that save edge selection or load edges with `selected: true` on purpose, and custom `ModelAdapter`s that call `stripEdgeRuntimeProperties`. To keep the old behavior, pass a `stripEdgeRuntimeProperties` option to `initializeModel()` or `initializeModelAdapter()` that wraps the default and re-adds `selected`, or select the edges again after `diagramInit` ([#845](https://github.com/synergycodes/ng-diagram/pull/845))
+
 ### Added
 
 ### Fixed
-
-- **Edges lose `selected` on load and save, like nodes** — `initializeModel()`, `initializeModelAdapter()` and `toJSON()` of the default model now remove `selected` from edges too, and so does a custom `ModelAdapter` whose `toJSON()` calls the exported `stripEdgeRuntimeProperties`, so saved data no longer restores the selection of edges; to keep it, wrap `stripEdgeRuntimeProperties` in your own strip function ([#845](https://github.com/synergycodes/ng-diagram/pull/845))
 
 ## [1.4.0] - 2026-10-02
 
