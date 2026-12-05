@@ -427,6 +427,7 @@ export class NgDiagramComponent implements OnInit, OnDestroy {
 
   /** @ignore */
   ngOnDestroy(): void {
+    this.renderer.isInitialized.set(false);
     this.flowCoreProvider.destroy();
     this.cleanupViewportSizeTracking();
   }
@@ -549,6 +550,10 @@ export class NgDiagramComponent implements OnInit, OnDestroy {
 
     eventManager.on('diagramInit', (event) => {
       setTimeout(() => {
+        // Skip when this engine was destroyed (component destroyed or model switched) before the timer ran.
+        if (!this.flowCoreProvider.isInitialized() || this.flowCoreProvider.provide() !== flowCore) {
+          return;
+        }
         this.renderer.isInitialized.set(true);
         this.diagramInit.emit(event);
 
