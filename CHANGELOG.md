@@ -9,12 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`isInitialized()` turns `false` when `<ng-diagram>` is destroyed** — before, it stayed `true` after the diagram was removed (for example by an `@if` or a tab change), so effects that read it now run again and a minimap next to the diagram clears. Save or read diagram data before `<ng-diagram>` is removed, not in `ngOnDestroy` of its host or in the cleanup of such an effect, where `isInitialized()` is already `false` and service calls throw ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
+
 ### Added
 
 ### Fixed
 
-- **`actionState()` matches the new model after a model switch** — once the diagram finishes initializing with the new `[model]`, `NgDiagramService.actionState()` reports the state of that model instead of the previous one ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
-- **`isInitialized()` turns `false` when `<ng-diagram>` is destroyed** — code guarded by `NgDiagramService.isInitialized()` stops calling the destroyed diagram. `(diagramInit)` no longer fires for a diagram that was destroyed, or whose model was replaced, before its initialization finished ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
+- **`actionState()` matches the new model after a model switch** — once the diagram finishes initializing with the new `[model]`, `NgDiagramService.actionState()` reports the state of that model instead of the previous one. Until then, and after `<ng-diagram>` is destroyed, it keeps the last state of the previous model ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
+- **`(diagramInit)` no longer fires for a model that was already replaced** — when a new `[model]` was set right after the previous model finished initializing, the output could still fire for the previous model and turn `isInitialized()` `true` while the new model was loading. Now only the current model fires it ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
 
 ## [1.4.0] - 2026-10-02
 
