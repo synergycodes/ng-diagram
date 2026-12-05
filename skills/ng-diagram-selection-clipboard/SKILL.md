@@ -186,7 +186,7 @@ onPasted({ nodes }: ClipboardPastedEvent) {
 
 - Ctrl/Cmd+V pastes at the last mouse position if the mouse moved in the last 5 seconds, even when the mouse was outside the diagram. Otherwise it pastes 20 px right and down from the copied elements, so repeated pastes stack on the same spot.
 - The clipboard holds the snapshot from copy time: later edits to the originals are not pasted, and deleted originals can still be pasted. `copy()` with nothing selected empties it.
-- `initializeModel()` and `toJSON()` drop `selected` from nodes, so a saved node selection does not come back. Call `select()` after `diagramInit`.
+- `initializeModel()` and `toJSON()` drop `selected` from nodes and edges, so a saved selection does not come back. Call `select()` after `diagramInit`.
 - Pressing a port also selects its node, unless `linking.selectNodeOnPortPress` is `false` (since 1.2.0).
 
 ## Symptom → fix
@@ -211,5 +211,6 @@ onPasted({ nodes }: ClipboardPastedEvent) {
 ## Verify before you answer
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
+- If the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's Earlier versions column describes what it does instead.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.

@@ -63,7 +63,11 @@ model = computed(() => initializeModel(this.myModel(), this.injector));
 model = initializeModel({ nodes: [...], edges: [...] }, undefined, {
   stripNodeRuntimeProperties: (node) => ({
     ...stripNodeRuntimeProperties(node),
-    selected: node.selected, // keep selection state across reloads
+    selected: node.selected, // keep node selection across reloads
+  }),
+  stripEdgeRuntimeProperties: (edge) => ({
+    ...stripEdgeRuntimeProperties(edge),
+    selected: edge.selected, // keep edge selection across reloads
   }),
 });
 ```
@@ -75,3 +79,4 @@ model = initializeModel({ nodes: [...], edges: [...] }, undefined, {
 | v0.8.0  | Introduced |
 | v1.2.0  | Can now be safely used inside reactive contexts (`computed`, `effect`, `linkedSignal`) |
 | v1.3.0  | Added `options` parameter for customizing runtime-property stripping |
+| v1.4.1  | Also strips `selected` from edges, on initialization and in `toJSON()` |

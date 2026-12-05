@@ -120,7 +120,7 @@ export class TaskNodeComponent implements NgDiagramNodeTemplate<TaskData> {
 
 ## Edge cases
 
-- Switching virtualization re-initializes the diagram: node selection is cleared (`toJSON()` drops node `selected` but keeps edge `selected`), `diagramInit` fires again, and `zoom.zoomToFit.onInit` runs again (with virtualization on, it only logs the warning).
+- Switching virtualization re-initializes the diagram: the selection is cleared (`toJSON()` drops `selected` from nodes and edges), `diagramInit` fires again, and `zoom.zoomToFit.onInit` runs again (with virtualization on, it only logs the warning).
 - Your middlewares run on every update pass, including each drag frame. Return early (`next()`) when the update does not concern them; never `await` service calls inside a middleware (see `ng-diagram-middleware`).
 - While the user pans, viewport updates skip the middleware chain, so middlewares cost nothing during pans.
 - Many template `[ngDiagramHidden]` bindings changing in one change detection cycle are processed together, but the model flag is still cheaper.
@@ -146,5 +146,6 @@ export class TaskNodeComponent implements NgDiagramNodeTemplate<TaskData> {
 ## Verify before you answer
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
+- If the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's Earlier versions column describes what it does instead.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.

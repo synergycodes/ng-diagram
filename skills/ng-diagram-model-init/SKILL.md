@@ -180,7 +180,7 @@ The three ways to wait:
 
 ## Keep runtime fields from saved data (since 1.3.0)
 
-`initializeModel()` removes runtime fields from every element: on nodes `selected`, `measuredPorts`, `measuredBounds`, `computedZIndex`, `computedHidden`; on edges `measuredLabels`, `computedZIndex`, `computedHidden` and `sourcePosition`/`targetPosition` of connected ends. `InitializeModelOptions` replaces these strip functions, at your own risk: wrap the default and add back only what you need.
+`initializeModel()` removes runtime fields from every element: on nodes `selected`, `measuredPorts`, `measuredBounds`, `computedZIndex`, `computedHidden`; on edges `selected`, `measuredLabels`, `computedZIndex`, `computedHidden` and `sourcePosition`/`targetPosition` of connected ends. `InitializeModelOptions` replaces these strip functions, at your own risk: wrap the default and add back only what you need.
 
 ```typescript
 // At your own risk: keep node selection from saved data (stripped by default)
@@ -241,5 +241,6 @@ A rare `[ngDiagram] Initialization stabilization failed.` (console error) also f
 ## Verify before you answer
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
+- If the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's Earlier versions column describes what it does instead.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.
