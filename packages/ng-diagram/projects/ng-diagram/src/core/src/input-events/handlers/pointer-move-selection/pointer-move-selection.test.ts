@@ -715,7 +715,9 @@ describe('PointerMoveSelectionEventHandler', () => {
         const node2 = { ...mockNode, id: 'node2', groupId: 'group2' };
         const node3 = { ...mockNode, id: 'node3', groupId: 'group1' };
 
+        // As in the model, every selected node is also in the selection set.
         mockModelLookup.getSelectedNodes.mockReturnValue([node1, node2, node3]);
+        mockModelLookup.getSelectedNodesWithChildren.mockReturnValue([node1, node2, node3]);
         mockGetNodesInRange.mockReturnValue([]);
 
         const event = getSamplePointerMoveSelectionEvent({
