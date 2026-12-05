@@ -12,7 +12,8 @@ import type { InputModifiers } from '../input-events.interface';
  * - A `draggable: false` node stays in place, also when it is selected,
  *   unless a selected group that contains it moves: then it moves with that
  *   group. A selected non-draggable group keeps its whole subtree in place,
- *   visible and hidden, also when some of its descendants are selected.
+ *   visible and hidden, also when some of its descendants are selected,
+ *   unless a selected group that contains it moves.
  * - Effectively hidden elements cannot be moved through their own selection:
  *   a still-selected hidden node must not shift while invisible. Hidden
  *   descendants of a visible moved ancestor travel with it (e.g. the hidden
