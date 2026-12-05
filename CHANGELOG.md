@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **A `draggable: false` node moves only with a selected group that contains it** — a selected `draggable: false` group now keeps all its children in place, visible and hidden, when you drag the selection or press the arrow keys. A `draggable: false` node inside a group that moves now moves with that group; to keep such a node in place, take it out of the group ([#846](https://github.com/synergycodes/ng-diagram/pull/846))
+- **A `draggable: false` node moves only with a selected group that contains it** — a selected `draggable: false` group now keeps all its children in place, visible and hidden, when you drag the selection or press the arrow keys, and a press on one of its selected children pans the canvas. A `draggable: false` node inside a moving group now moves with it and is listed in the `nodeDragStarted`/`nodeDragEnded` nodes (to keep it in place, take it out of the group), and a selected node that stays in place keeps its group on drop ([#846](https://github.com/synergycodes/ng-diagram/pull/846))
 
 ### Added
 

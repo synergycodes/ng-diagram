@@ -160,7 +160,7 @@ setLocked(locked: boolean): void {
 - A `draggable: false` node stays in place, also when it is selected, unless a selected group that contains it moves: then it moves with that group, with its subtree. A selected group with `draggable: false` keeps all descendants, visible or hidden, in place, even descendants that are selected too. A selected draggable node inside a non-draggable group still moves when no selected group contains it.
 - `nodeDraggingEnabled: false` wins: a node with `draggable: true` still cannot be dragged. (Some docs text says the node property has priority; the source requires both.)
 - When the selection cannot move, the arrow keys pan the viewport (since 1.4.0).
-- With dragging off, pressing a node and moving the pointer pans the canvas. To stop that for such nodes, put `data-no-pan="true"` on the template host (this also stops wheel panning over the node); `viewportPanningEnabled: false` stops all panning.
+- Pressing a node that a drag would not move and moving the pointer pans the canvas: with dragging off, on a `draggable: false` node, and on a selected node that stays in place because its selected `draggable: false` group stays. To stop that for such nodes, put `data-no-pan="true"` on the template host (this also stops wheel panning over the node); `viewportPanningEnabled: false` stops all panning.
 
 ## Selection styling
 
