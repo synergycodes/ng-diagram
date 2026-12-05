@@ -102,6 +102,8 @@ export class PropertiesPanelComponent {
 }
 ```
 
+`draggable: false` keeps a node in place only while no selected group that contains it moves: a node inside a group moves when the user drags or arrow-key moves that group. To pin such a node, take it out of the group (`ng-diagram-groups`).
+
 For edges use `updateEdgeData`/`updateEdge`; for several selected nodes, one `updateNodes([...])` call.
 
 ## Context menu
@@ -212,4 +214,5 @@ onPasted({ nodes }: ClipboardPastedEvent) {
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
+- When the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's earlier behaviour applies.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.
