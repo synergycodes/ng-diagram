@@ -86,7 +86,7 @@ Upgrade note: `hidden` is a library property since 1.4.0. Data that already stor
 | `routingMode` | `'auto' \| 'manual'` | You | `'auto'` | | Who owns `points`. |
 | `sourcePosition` | `Point` | Library / You (free end) | | | Start point in flow coordinates. Computed for a connected end. You set it only when `source` is `''`. |
 | `targetPosition` | `Point` | Library / You (free end) | | | Same for the target end. |
-| `selected` | `boolean` | You + UI | unset | | Selection state. Change it with `NgDiagramSelectionService`. Removed from edges by `initializeModel()`, `initializeModelAdapter()` and `toJSON()` of the default model. |
+| `selected` | `boolean` | You + UI | unset | | Selection state. Change it with `NgDiagramSelectionService`. Removed from edges by `stripEdgeRuntimeProperties()`, so by `initializeModel()`, `initializeModelAdapter()`, `toJSON()` of the default model and any custom `toJSON()` that calls it. |
 | `hidden` | `boolean` | You | unset (visible) | 1.4.0 | Hides the edge. |
 | `computedHidden` | `boolean` (readonly) | Library | | 1.4.0 | Effective visibility: own `hidden`, a template binding, or a hidden endpoint node. |
 | `relinkable` | `boolean \| 'source' \| 'target'` | You | `linking.defaultRelinkable` (`false`) | 1.4.0 | Which ends the user may drag to another port. See `ng-diagram-edge-relinking`. |
