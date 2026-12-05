@@ -168,8 +168,8 @@ describe('getMovableSelection', () => {
     });
 
     it('should reject a press on a non-draggable child even when its selected group can move', () => {
-      // draggable: false only blocks a drag that starts from the node itself; the
-      // child still moves when the drag starts from its group.
+      // A press on a draggable: false node never starts a drag. The node stays in place
+      // unless a selected group that contains it moves: then it moves with that group.
       const group = createNode('group', { selected: true, isGroup: true } as Partial<Node>);
       const child = createNode('child', { selected: true, groupId: 'group', draggable: false });
       const flow = createFlow([group, child]);
