@@ -205,6 +205,7 @@ Panel and button colors come from theme tokens, so they follow `data-theme="dark
 - A node without a measured `size` is drawn as 100 × 50 at its `position`, rotated by its `angle`.
 - Nodes hidden with CSS still appear in the minimap; it only knows the model. Hide them with the `hidden` flag (see the `ng-diagram-visibility` skill).
 - The minimap pans even with `viewportPanningEnabled: false`, and its drag skips the middleware chain. For a view that must not move, leave the minimap out.
+- The minimap draws nodes, the visible-area frame and the zoom controls only while the diagram is initialized. When `<ng-diagram>` is removed (for example by an `@if`) and the minimap stays, the panel stays empty (since 1.4.1). Put the minimap inside the same `@if` as the diagram.
 
 ## Symptom → fix
 
@@ -215,6 +216,7 @@ Panel and button colors come from theme tokens, so they follow `data-theme="dark
 | Minimap stuck to the page corner or in the wrong place | The wrapper lacks `position: relative`. |
 | No edges in the minimap | By design. Build your own minimap (see `references/custom-minimap.md`). |
 | Minimap empty with virtualization on | By design: only the frame and the diagram bounds are drawn. |
+| Empty minimap panel without zoom controls after the diagram is removed | `isInitialized()` is `false` once `<ng-diagram>` is destroyed (since 1.4.1). Remove the minimap in the same `@if` as the diagram. |
 | Collapsed or hidden nodes still drawn | The minimap skips nodes hidden with the `hidden` flag (since 1.4.0), not nodes hidden with CSS. Upgrade and use the flag. |
 | Diagram far from (0, 0) looks tiny, big empty area | Fixed in 1.4.0 (bounds no longer include the origin) - upgrade. |
 | `node.data?.status` does not compile in `nodeStyle` | `node.data` is `object`. Cast it: `node.data as MyData`. |

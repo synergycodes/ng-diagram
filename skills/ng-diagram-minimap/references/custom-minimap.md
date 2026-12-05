@@ -19,7 +19,7 @@ Inputs, both required:
 | `transform` | `{ scale: number; offsetX: number; offsetY: number }` | how your SVG maps diagram coordinates; the directive reads only `scale` (minimap pixels per diagram unit). The type is not exported, so pass an object of this shape. |
 | `viewport` | `Viewport` | the current viewport, from `NgDiagramViewportService.viewport()` |
 
-The directive needs the diagram engine on `pointerdown`, so render it only after the diagram is initialized (`NgDiagramService.isInitialized()`), inside the component that has `provideNgDiagram()`.
+The directive needs the diagram engine on `pointerdown`, so render it only after the diagram is initialized (`NgDiagramService.isInitialized()`), inside the component that has `provideNgDiagram()`. `isInitialized()` turns `false` again when `<ng-diagram>` is destroyed (since 1.4.1), so the minimap below empties together with the diagram.
 
 ## The math (as in the built-in minimap, without its inner padding)
 
