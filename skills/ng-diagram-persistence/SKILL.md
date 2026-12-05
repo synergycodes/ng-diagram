@@ -150,7 +150,7 @@ The default model logs `Undo is not implemented in the current model. Please imp
 | --- | --- |
 | Ctrl+Z / Ctrl+Y do nothing; console `Undo is not implemented in the current model...` | Default model. Implement `undo()`/`redo()` in a custom adapter. |
 | Node selection is lost after load | `selected` is stripped on save and load. Select again after `(diagramInit)`, or keep it with a custom strip function (at your own risk). |
-| Edge selection is gone after loading a saved model | `selected` is stripped from edges on save and load. Pass your own `stripEdgeRuntimeProperties` that wraps the default and re-adds `selected`, or select the edges again after `(diagramInit)`. |
+| Edge selection is gone after loading a saved model | `selected` is stripped from edges on save and load. Keep the selected edge ids yourself when you save (from `NgDiagramSelectionService.selection()`) and pass them to `NgDiagramSelectionService.select([], edgeIds)` after `(diagramInit)`, or pass your own `stripEdgeRuntimeProperties` that wraps the default and re-adds `selected` (at your own risk). |
 | Calls right after a load do nothing | They reached the old engine. Wait for `(diagramInit)`. |
 | A middleware added with `registerMiddleware` stops running after load | New engine. Register it again after `(diagramInit)` or use the `[middlewares]` input (`ng-diagram-middleware`). |
 | Settings changed with `updateConfig()` are back to their old values after a load | The new engine starts from `[config]`. Keep `[config]` in sync or re-apply after `(diagramInit)` (`ng-diagram-config`). |
