@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **`isInitialized()` turns `false` when `<ng-diagram>` is destroyed** — before, it stayed `true` after the diagram was removed (for example by an `@if` or a tab change), so effects that read it now run again and a minimap next to the diagram clears. Save or read diagram data before `<ng-diagram>` is removed, not in `ngOnDestroy` of its host or in the cleanup of such an effect, where `isInitialized()` is already `false` and service calls throw ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
+- **`isInitialized()` turns `false` when `<ng-diagram>` is destroyed** — before, it stayed `true` after the diagram was removed (for example by an `@if` or a tab change), so effects that read it now run again when the diagram is removed. Save or read diagram data before `<ng-diagram>` is removed, not in `ngOnDestroy` of its host or in the cleanup of such an effect, where `isInitialized()` is already `false` and service calls throw ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
 
 ### Added
 

@@ -12,7 +12,7 @@ Create models with `initializeModel`, load and switch them, know when service ca
 
 - **Create every model with `initializeModel(data?, injector?, options?)`**, or `initializeModelAdapter(adapter, data?, injector?, options?)` for your own `ModelAdapter` (since 1.1.0). They strip stale runtime fields and add internal ids; an adapter that skips this step can block measurement at init.
 - **Pass an `Injector` outside an injection context:** after an `await`, in event handlers and timers, and inside `computed`, `effect` and `linkedSignal`. Field initializers and constructors need none. Without it Angular throws NG0203 (`effect() can only be used within an injection context ...`).
-- **A new model object means a full re-initialization:** the engine is destroyed and created again (from the current `[config]`), every element is measured again, `isInitialized()` goes `false` and back to `true`, and `(diagramInit)` fires again. Binding the same object again does nothing.
+- **A new model object means a full re-initialization:** the engine is destroyed and created again (from the current `[config]`), every element is measured again, `isInitialized()` goes `false` and back to `true`, and `(diagramInit)` fires again. Binding the same object again does nothing. When `<ng-diagram>` is destroyed, `isInitialized()` turns `false` too.
 - **Service methods throw `[ngDiagram] Library engine not initialized yet.` until `<ng-diagram>` has created its engine**, for example in the constructor or `ngOnInit` of the component that renders it, or of a toolbar or sidebar declared next to `<ng-diagram>` in the same template. Start your logic from `(diagramInit)` or an `isInitialized()` effect.
 - **Calls right after you assign a new model reach the old one.** The swap happens on the next change detection, and the old model is then thrown away with your changes. Put the data into `initializeModel(...)`, or make the calls in `(diagramInit)`.
 - **A model belongs to one diagram instance.** When `<ng-diagram>` is destroyed or gets another model, the old adapter is destroyed: the default adapter clears its nodes and edges and stops notifying. Create a new model each time the diagram is created again (an `@if`, a tab, a route), from content you saved before the switch (recipe below).
@@ -95,7 +95,7 @@ export class DiagramPageComponent {
 
 ## Keep the content when the diagram leaves and comes back
 
-When an `@if`, a tab or a route removes `<ng-diagram>`, its model is destroyed and emptied. Save the content while `<ng-diagram>` still exists, for example in the handler that switches the tab, and create the next model from it. `ngOnDestroy` of the component that renders `<ng-diagram>` is too late: Angular destroys `<ng-diagram>` first, so service calls throw and the default model is already empty. Content that must survive any teardown (a route change) belongs in your own store (`ng-diagram-persistence`).
+When an `@if`, a tab or a route removes `<ng-diagram>`, its model is destroyed and emptied. Save the content while `<ng-diagram>` still exists, for example in the handler that switches the tab, and create the next model from it. `ngOnDestroy` of the component that renders `<ng-diagram>` is too late: Angular destroys `<ng-diagram>` first, so `isInitialized()` is already `false`, service calls throw and the default model is already empty. Content that must survive any teardown (a route change) belongs in your own store (`ng-diagram-persistence`).
 
 ```typescript
 @Component({
@@ -230,7 +230,7 @@ A rare `[ngDiagram] Initialization stabilization failed.` (console error) also f
 | Nodes added right after loading a new model disappear | They went to the old model: include them in the data or add them in `(diagramInit)`. |
 | `(diagramInit)` does not fire after "reloading" | Same model object bound again, `<ng-diagram>` not rendered, or events disabled before init. |
 | Diagram empty or frozen after an `@if`, tab or route brings it back | The old model was destroyed with the diagram: save the content before the switch and create a new model from it (recipe above). |
-| `toJSON()` throws or returns no nodes in `ngOnDestroy` of the host | `<ng-diagram>` is destroyed before its host: save earlier, in the handler that triggers the switch. |
+| `toJSON()` throws or returns no nodes in `ngOnDestroy` of the host, or a save there guarded by `isInitialized()` does nothing | `<ng-diagram>` is destroyed before its host, and `isInitialized()` is already `false`: save earlier, in the handler that triggers the switch. |
 | Diagram appears after 2 to 4 s with `Measurement timeout reached` warnings | Unmeasurable elements: see the table above. |
 | `nodes()` is `[]` or stale in the `(diagramInit)` handler | The signals update later: use `event.nodes`. |
 | Settings set with `updateConfig()` are reset after loading another model | The new engine starts from `[config]`: keep `[config]` in sync (`ng-diagram-config`). |
@@ -241,5 +241,6 @@ A rare `[ngDiagram] Initialization stabilization failed.` (console error) also f
 ## Verify before you answer
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
+- If the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row says how the installed version behaves instead.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.

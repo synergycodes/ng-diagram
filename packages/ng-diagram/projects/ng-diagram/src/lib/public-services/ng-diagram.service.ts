@@ -58,6 +58,8 @@ export class NgDiagramService extends NgDiagramBaseService {
   /**
    * Returns whether the diagram is fully initialized and all elements are measured.
    * This signal is set to `true` when the `diagramInit` event fires.
+   * It turns `false` again when a new model is set and when `<ng-diagram>` is destroyed
+   * (since 1.4.1; before, it stayed `true` after destroy).
    */
   isInitialized = this.renderer.isInitialized.asReadonly();
 

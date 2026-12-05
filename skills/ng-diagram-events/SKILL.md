@@ -105,7 +105,7 @@ export class ActivityLogComponent {
 }
 ```
 
-`isInitialized()` turns `false` when a new model is set and `true` after the new engine's `diagramInit`, so the effect registers again on every engine. These listeners start after `diagramInit`; put init logic in the `(diagramInit)` output or in this effect. `addEventListenerOnce(name, callback)` removes itself after the first call.
+`isInitialized()` turns `false` when a new model is set or `<ng-diagram>` is destroyed, and `true` after the new engine's `diagramInit`, so the effect registers again on every engine and its cleanup runs when the diagram is removed. Do not call services in that cleanup: the engine is already gone. These listeners start after `diagramInit`; put init logic in the `(diagramInit)` output or in this effect. `addEventListenerOnce(name, callback)` removes itself after the first call.
 
 ## Gesture in progress (no start event)
 
@@ -166,5 +166,6 @@ async restoreSelection(nodeIds: string[]) {
 ## Verify before you answer
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
+- If the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row says how the installed version behaves instead.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.

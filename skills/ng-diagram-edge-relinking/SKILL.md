@@ -203,5 +203,6 @@ Each handle has an invisible grab area 24 screen pixels wide at every zoom level
 ## Verify before you answer
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
+- If the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row says how the installed version behaves instead.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.

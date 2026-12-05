@@ -1,0 +1,7 @@
+# ng-diagram version differences
+
+Behavior that changed between versions, so you can tell what an app on an older installed version sees.
+
+| Version | Change | Earlier versions |
+| --- | --- | --- |
+| 1.4.1 | `NgDiagramService.isInitialized()` turns `false` when `<ng-diagram>` is destroyed (`@if`, tab or route change), so effects that read it run again. In `ngOnDestroy` of the host it is already `false`. | It stays `true` after `<ng-diagram>` is destroyed; service calls then throw `[ngDiagram] Library engine not initialized yet.` |
