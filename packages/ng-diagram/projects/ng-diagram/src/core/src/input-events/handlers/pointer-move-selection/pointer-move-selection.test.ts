@@ -676,6 +676,7 @@ describe('PointerMoveSelectionEventHandler', () => {
         const nodeWithoutGroup = { ...mockNode, id: 'node2', groupId: undefined };
 
         mockModelLookup.getSelectedNodes.mockReturnValue([nodeWithGroup, nodeWithoutGroup]);
+        mockModelLookup.getSelectedNodesWithChildren.mockReturnValue([nodeWithGroup, nodeWithoutGroup]);
         mockGetNodesInRange.mockReturnValue([]);
 
         const event = getSamplePointerMoveSelectionEvent({
