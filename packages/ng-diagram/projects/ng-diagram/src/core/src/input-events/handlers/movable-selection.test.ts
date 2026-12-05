@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FlowCore } from '../../flow-core';
 import type { Node } from '../../types';
+import type { InputModifiers } from '../input-events.interface';
 import { getMovableSelection, movesOnPress } from './movable-selection';
 
 describe('getMovableSelection', () => {
@@ -182,6 +183,39 @@ describe('getMovableSelection', () => {
 
       expect(movesOnPress(flow, createNode('a'))).toBe(true);
       expect(movesOnPress(flow, createNode('b', { draggable: false }))).toBe(false);
+    });
+
+    describe('with a modifier key', () => {
+      const multiSelectionPress: InputModifiers = { primary: true, secondary: false, shift: false, meta: false };
+      const plainPress: InputModifiers = { primary: false, secondary: false, shift: false, meta: false };
+
+      /** The flow mock with a shortcut manager that maps the primary modifier to multi-selection. */
+      const createFlowWithShortcuts = (selectedWithChildren: Node[]): FlowCore =>
+        Object.assign(createFlow(selectedWithChildren), {
+          shortcutManager: {
+            matchesAction: (action: string, { modifiers }: { modifiers: InputModifiers }) =>
+              action === 'multiSelection' && modifiers.primary,
+          },
+        });
+
+      it('should reject a multi-selection press on an unselected child of a selected non-draggable group', () => {
+        // The press adds the child to a selection that holds its non-draggable group, so the child stays in place.
+        // Without the modifier the press selects only the child, which then moves on its own.
+        const group = createNode('group', { selected: true, isGroup: true, draggable: false } as Partial<Node>);
+        const child = createNode('child', { selected: false, groupId: 'group' });
+        const flow = createFlowWithShortcuts([group, child]);
+
+        expect(movesOnPress(flow, child, multiSelectionPress)).toBe(false);
+        expect(movesOnPress(flow, child, plainPress)).toBe(true);
+      });
+
+      it('should accept a multi-selection press on an unselected child of a selected draggable group', () => {
+        const group = createNode('group', { selected: true, isGroup: true } as Partial<Node>);
+        const child = createNode('child', { selected: false, groupId: 'group' });
+        const flow = createFlowWithShortcuts([group, child]);
+
+        expect(movesOnPress(flow, child, multiSelectionPress)).toBe(true);
+      });
     });
   });
 });
