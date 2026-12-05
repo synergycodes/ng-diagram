@@ -130,7 +130,13 @@ export interface SimpleNode<T extends DataObject = DataObject> {
    */
   rotatable?: boolean;
   /**
-   * Whether the node is draggable.
+   * Whether the user can move the node with a pointer drag or the arrow keys. Defaults to `true`.
+   *
+   * When `false`, the node stays in place, also when it is selected, unless a selected group that contains it
+   * moves: then it moves with that group, together with its subtree. A press on it does not start a drag.
+   * For a group, its whole subtree stays in place too, visible and hidden, also the descendants that are selected.
+   * A selected draggable node inside a non-draggable group still moves when no selected group contains it.
+   * `nodeDraggingEnabled: false` in the diagram configuration blocks the moves of all nodes.
    */
   draggable?: boolean;
   /**

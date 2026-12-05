@@ -157,9 +157,10 @@ setLocked(locked: boolean): void {
 ```
 
 - Both stop pointer drags and arrow-key moves. The node can still be selected, resized and connected. Programmatic moves (`moveNodesBy`, `updateNode`) ignore both flags.
-- `nodeDraggingEnabled: false` wins: a node with `draggable: true` still cannot be dragged. (Some docs text says the node property has priority; the source requires both.)
+- A `draggable: false` node stays in place, also when it is selected, unless a selected group that contains it moves: then it moves with that group, with its subtree. A selected group with `draggable: false` keeps all descendants, visible or hidden, in place, even descendants that are selected too, unless a selected group that contains it moves. A selected draggable node inside a non-draggable group still moves when no selected group contains it.
+- `nodeDraggingEnabled: false` wins: a node with `draggable: true` still cannot be dragged.
 - When the selection cannot move, the arrow keys pan the viewport (since 1.4.0).
-- With dragging off, pressing a node and moving the pointer pans the canvas. To stop that for such nodes, put `data-no-pan="true"` on the template host (this also stops wheel panning over the node); `viewportPanningEnabled: false` stops all panning.
+- Pressing a node that a drag would not move and moving the pointer pans the canvas: with dragging off, on a `draggable: false` node, and on a selected node that stays in place because its selected `draggable: false` group stays. To stop that for such nodes, put `data-no-pan="true"` on the template host (this also stops wheel panning over the node); `viewportPanningEnabled: false` stops all panning.
 
 ## Selection styling
 
@@ -213,7 +214,7 @@ export class CardNodeComponent implements NgDiagramNodeTemplate<{ label: string 
 | Mouse wheel over a list in a node pans the diagram | Put `data-no-pan="true"` on the scroll container. |
 | Clicking a button in a node selects or drags the node | `(pointerdown)="$event.stopPropagation()"` on the button. |
 | Arrow keys in a focused widget move the node; Delete removes it | Only `input`/`textarea`/`select`/`contenteditable` are skipped. Stop those keys' propagation in the widget. |
-| Node with `draggable: true` cannot be dragged | `nodeDraggingEnabled: false` overrides it. |
+| Node with `draggable: true` cannot be dragged | `nodeDraggingEnabled: false` overrides it. Or the node is selected together with a selected `draggable: false` group that contains it: the group keeps it in place and a press pans the canvas. Select only the node, or unlock the group. |
 | Editing one field clears the other `data` fields | `updateNodeData` replaces `data`. Spread `...node().data`. |
 | `--ngd-node-background-color` has no effect | The default node reads `--ngd-node-bg-primary-default`. |
 | Edges cannot connect to the node | The template has no `<ng-diagram-port>` (see `ng-diagram-ports`). |
@@ -223,4 +224,5 @@ export class CardNodeComponent implements NgDiagramNodeTemplate<{ label: string 
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
+- When the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's earlier behavior applies.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.

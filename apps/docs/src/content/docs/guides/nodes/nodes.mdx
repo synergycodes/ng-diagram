@@ -102,7 +102,9 @@ The position also updates automatically when a user **moves the node** by draggi
 
 ### Disabling Dragging
 
-Node dragging is enabled by default. You can disable it per node with [`draggable: false`](/docs/api/types/model/simplenode#draggable) or globally with [`nodeDraggingEnabled: false`](/docs/api/types/configuration/flowconfig#nodedraggingenabled) in the diagram configuration. The per-node [`draggable`](/docs/api/types/model/simplenode#draggable) property takes priority over the global setting.
+Node dragging is enabled by default. You can disable it per node with [`draggable: false`](/docs/api/types/model/simplenode#draggable) or globally with [`nodeDraggingEnabled: false`](/docs/api/types/configuration/flowconfig#nodedraggingenabled) in the diagram configuration. With `nodeDraggingEnabled: false`, no node moves, whatever its [`draggable`](/docs/api/types/model/simplenode#draggable) value.
+
+A node with `draggable: false` stays in place, also when it is selected, unless a selected group that contains it moves: then it moves with that group, together with its subtree. A press on it does not start a drag. A selected group with `draggable: false` keeps its whole subtree in place, visible and hidden children included, also the selected ones, when the selection is dragged or moved with the arrow keys, unless a selected group that contains it moves. A press on one of those selected children does not start a drag either. In both cases, moving the pointer pans the canvas when viewport panning is enabled and the node has no `data-no-pan="true"` attribute. A selected draggable node inside a non-draggable group still moves when no selected group contains it.
 
 ## Size
 

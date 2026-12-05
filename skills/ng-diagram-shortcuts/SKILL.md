@@ -134,7 +134,7 @@ While a transaction runs, it logs `[ngDiagram] cancelActiveInteraction() called 
 
 Each arrow key is bound to a move action and a pan action, and only one of them runs:
 
-- The selection moves when `nodeDraggingEnabled` is `true` and at least one selected node is visible and not `draggable: false`. A press moves by the drag snap step (`snapping.defaultDragSnap`, 10 px by default, or `computeSnapForNodeDrag`), even when drag snapping is off.
+- The selection moves when `nodeDraggingEnabled` is `true` and at least one selected node can move. A selected node moves with the outermost selected group that contains it, or on its own when no selected group contains it; that group or node must be visible and not `draggable: false`. A `draggable: false` node inside a moving group moves with it. A press moves by the drag snap step (`snapping.defaultDragSnap`, 10 px by default, or `computeSnapForNodeDrag`), even when drag snapping is off.
 - Otherwise the viewport pans 10 px per press, if `viewportPanningEnabled` is `true`. Since 1.4.0; before, the arrow keys did nothing while the selected nodes could not move.
 - Keyboard moves fire `selectionMoved`, not `nodeDragStarted` / `nodeDragEnded`.
 - If you add letter keys for moving (WASD), add them to the `keyboardPan*` actions too, or they do nothing when nothing can move.
@@ -224,4 +224,5 @@ export class EditorComponent {
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
+- When the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's earlier behavior applies.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.
