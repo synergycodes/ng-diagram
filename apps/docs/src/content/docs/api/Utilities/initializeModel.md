@@ -63,7 +63,11 @@ model = computed(() => initializeModel(this.myModel(), this.injector));
 model = initializeModel({ nodes: [...], edges: [...] }, undefined, {
   stripNodeRuntimeProperties: (node) => ({
     ...stripNodeRuntimeProperties(node),
-    selected: node.selected, // keep selection state across reloads
+    selected: node.selected, // keep node selection across reloads
+  }),
+  stripEdgeRuntimeProperties: (edge) => ({
+    ...stripEdgeRuntimeProperties(edge),
+    selected: edge.selected, // keep edge selection across reloads
   }),
 });
 ```

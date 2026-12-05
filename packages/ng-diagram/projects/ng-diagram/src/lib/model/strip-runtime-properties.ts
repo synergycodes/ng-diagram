@@ -69,6 +69,13 @@ export function stripNodeRuntimeProperties(node: Node): Node {
  * {@link initializeModelAdapter}. When providing a custom strip function, wrap
  * this one instead of reimplementing it so future runtime properties stay covered.
  *
+ * ## Version History
+ *
+ * | Version | Changes |
+ * |---------|---------|
+ * | v1.3.0  | Introduced |
+ * | v1.4.1  | Also strips `selected` |
+ *
  * @public
  * @since 1.3.0
  * @category Utilities

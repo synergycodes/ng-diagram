@@ -27,6 +27,13 @@ This is the default edge strip function used by [initializeModel](/docs/api/util
 [initializeModelAdapter](/docs/api/utilities/initializemodeladapter/). When providing a custom strip function, wrap
 this one instead of reimplementing it so future runtime properties stay covered.
 
+## Version History
+
+| Version | Changes |
+|---------|---------|
+| v1.3.0  | Introduced |
+| v1.4.1  | Also strips `selected` |
+
 ## Parameters
 
 ### edge
