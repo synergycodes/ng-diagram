@@ -1,4 +1,4 @@
-import { effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { computed, effect, inject, Injectable, Signal, signal, untracked } from '@angular/core';
 import {
   ActionState,
   DiagramEventMap,
@@ -76,7 +76,10 @@ export class NgDiagramService extends NgDiagramBaseService {
    *
    * @readonly - This property cannot be modified directly.
    */
-  readonly actionState = this.actionState$.asReadonly();
+  readonly actionState: Signal<Readonly<ActionState>> = computed(() => {
+    const state = this.actionState$();
+    return this.isInitialized() ? { ...this.flowCore.actionStateManager.getState() } : state;
+  });
 
   constructor() {
     super();
@@ -92,7 +95,14 @@ export class NgDiagramService extends NgDiagramBaseService {
     effect((onCleanup) => {
       if (!this.isInitialized()) return;
 
-      const unsubscribe = this.flowCore.eventManager.on('actionStateChanged', (event) => {
+      const flowCore = this.flowCore;
+
+      // Angular 18 backward compatibility
+      untracked(() => {
+        this.actionState$.set({ ...flowCore.actionStateManager.getState() });
+      });
+
+      const unsubscribe = flowCore.eventManager.on('actionStateChanged', (event) => {
         // Angular 18 backward compatibility
         untracked(() => {
           this.actionState$.set(event.actionState);

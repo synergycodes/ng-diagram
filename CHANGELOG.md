@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`actionState()` matches the new model after a model switch** — once the diagram finishes initializing with the new `[model]`, `NgDiagramService.actionState()` reports the state of that model instead of the previous one ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
+- **`isInitialized()` turns `false` when `<ng-diagram>` is destroyed** — code guarded by `NgDiagramService.isInitialized()` stops calling the destroyed diagram. `(diagramInit)` no longer fires for a diagram that was destroyed, or whose model was replaced, before its initialization finished ([#847](https://github.com/synergycodes/ng-diagram/pull/847))
+
 ## [1.4.0] - 2026-10-02
 
 ### Deprecated
