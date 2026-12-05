@@ -9,17 +9,17 @@ import type { InputModifiers } from '../input-events.interface';
  * A node whose parent is in the set follows its parent, whatever its own
  * `draggable`. A node at the top of its chain (its parent is not in the set)
  * moves only when it is draggable and visible:
- * - `draggable: false` only blocks a move that starts from that node: a
- *   selected non-draggable group keeps its whole subtree in place, visible
- *   and hidden, also when some of its descendants are selected, while a
- *   non-draggable node inside a moving group moves with it.
+ * - A `draggable: false` node stays in place, also when it is selected,
+ *   unless a selected group that contains it moves: then it moves with that
+ *   group. A selected non-draggable group keeps its whole subtree in place,
+ *   visible and hidden, also when some of its descendants are selected.
  * - Effectively hidden elements cannot be moved through their own selection:
  *   a still-selected hidden node must not shift while invisible. Hidden
  *   descendants of a visible moved ancestor travel with it (e.g. the hidden
  *   children of a dragged collapsed group), otherwise unhiding would reveal
  *   them left behind outside the group.
- * - A child selected without its non-draggable group tops its own chain, so
- *   it still moves.
+ * - A selected draggable node inside a non-draggable group moves when no
+ *   selected group contains it, because it tops its own chain.
  *
  * Ancestry is resolved through the raw `groupId` links of the set itself, the
  * same links that build the selection set (no `isGroup` enforcement) — NOT via

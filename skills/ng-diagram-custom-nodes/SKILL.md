@@ -157,7 +157,7 @@ setLocked(locked: boolean): void {
 ```
 
 - Both stop pointer drags and arrow-key moves. The node can still be selected, resized and connected. Programmatic moves (`moveNodesBy`, `updateNode`) ignore both flags.
-- `draggable: false` only blocks a move that starts from that node. A selected group with `draggable: false` keeps all descendants, visible or hidden, in place, even descendants that are selected too. A `draggable: false` node inside a moving group moves with it, with its subtree; a child selected without its group still moves.
+- A `draggable: false` node stays in place, also when it is selected, unless a selected group that contains it moves: then it moves with that group, with its subtree. A selected group with `draggable: false` keeps all descendants, visible or hidden, in place, even descendants that are selected too. A selected draggable node inside a non-draggable group still moves when no selected group contains it.
 - `nodeDraggingEnabled: false` wins: a node with `draggable: true` still cannot be dragged. (Some docs text says the node property has priority; the source requires both.)
 - When the selection cannot move, the arrow keys pan the viewport (since 1.4.0).
 - With dragging off, pressing a node and moving the pointer pans the canvas. To stop that for such nodes, put `data-no-pan="true"` on the template host (this also stops wheel panning over the node); `viewportPanningEnabled: false` stops all panning.
@@ -224,4 +224,5 @@ export class CardNodeComponent implements NgDiagramNodeTemplate<{ label: string 
 
 - Check the installed version in `node_modules/ng-diagram/package.json` (or the lockfile). This skill describes ng-diagram 1.4.0; anything marked "since vX.Y" does not exist in older versions.
 - Confirm exact names and signatures in `node_modules/ng-diagram/ng-diagram.d.ts` (its TSDoc has `@since` tags) instead of guessing.
+- When the installed version is older than a row's version in `references/version-differences.md` of `ng-diagram-fundamentals`, that row's earlier behaviour applies.
 - For more detail, use the ng-diagram docs MCP tools (`search_docs`, `get_doc`, `search_symbols`, `get_symbol`) when available, or https://www.ngdiagram.dev/docs.
